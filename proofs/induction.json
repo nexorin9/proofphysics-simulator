@@ -1,0 +1,55 @@
+{
+  "title": "数学归纳法示例",
+  "description": "证明 1 + 2 + ... + n = n(n+1)/2",
+  "nodes": [
+    {
+      "id": "base",
+      "text": "基例: n=1 时成立",
+      "position": { "x": 0, "y": 0 },
+      "energy": 30,
+      "dependencies": []
+    },
+    {
+      "id": "induction_hypothesis",
+      "text": "归纳假设: n=k 时成立",
+      "position": { "x": 150, "y": 100 },
+      "energy": 70,
+      "dependencies": ["base"]
+    },
+    {
+      "id": "need_prove",
+      "text": "需证: n=k+1 时成立",
+      "position": { "x": 300, "y": 200 },
+      "energy": 60,
+      "dependencies": ["induction_hypothesis"]
+    },
+    {
+      "id": "add_k1",
+      "text": "两边加 (k+1)",
+      "position": { "x": 450, "y": 300 },
+      "energy": 50,
+      "dependencies": ["need_prove"]
+    },
+    {
+      "id": "simplify",
+      "text": "化简得 (k+1)(k+2)/2",
+      "position": { "x": 600, "y": 400 },
+      "energy": 50,
+      "dependencies": ["add_k1"]
+    },
+    {
+      "id": "conclusion",
+      "text": "Q.E.D.",
+      "position": { "x": 750, "y": 500 },
+      "energy": 30,
+      "dependencies": ["simplify"]
+    }
+  ],
+  "edges": [
+    { "from": "base", "to": "induction_hypothesis", "type": "premise" },
+    { "from": "induction_hypothesis", "to": "need_prove", "type": "conclusion" },
+    { "from": "need_prove", "to": "add_k1", "type": "conclusion" },
+    { "from": "add_k1", "to": "simplify", "type": "conclusion" },
+    { "from": "simplify", "to": "conclusion", "type": "conclusion" }
+  ]
+}

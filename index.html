@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProofPhysics Simulator - 用物理模拟理解数学证明</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Toolbar -->
+        <div id="toolbar">
+            <div id="toolbar-left">
+                <h1 style="color: var(--accent-color); font-size: 18px; margin: 0;">ProofPhysics</h1>
+                <div class="btn-group">
+                    <button id="btn-play" class="btn">▶ 自动播放</button>
+                    <button id="btn-pause" class="btn btn-secondary">⏸ 暂停</button>
+                </div>
+            </div>
+
+            <div id="toolbar-center">
+                <div class="control-group">
+                    <label for="speed-slider">速度</label>
+                    <input type="range" id="speed-slider" min="1" max="10" value="5">
+                </div>
+                <div class="control-group">
+                    <label for="temp-slider">温度</label>
+                    <input type="range" id="temp-slider" min="0" max="100" value="30">
+                </div>
+                <div class="control-group">
+                    <label for="energy-toggle">能量显示</label>
+                    <input type="checkbox" id="energy-toggle" checked>
+                </div>
+                <button id="btn-export" class="btn btn-secondary">💾 导出热力图</button>
+            </div>
+
+            <div id="toolbar-right">
+                <button id="btn-hint" class="btn btn-secondary" title="提示模式：临时降低节点难度">💡 提示</button>
+                <button id="btn-fit" class="btn btn-secondary" title="自动缩放_fit_view">🔍 自动适应</button>
+                <button id="btn-add-node" class="btn btn-secondary">➕ 添加节点</button>
+            </div>
+        </div>
+
+        <!-- Main View -->
+        <div id="main-view">
+            <div id="canvas-container">
+                <canvas id="sim-canvas"></canvas>
+                <div id="node-labels"></div>
+            </div>
+            <div id="loading">
+                <div class="spinner"></div>
+                <p id="loading-text">加载证明数据...</p>
+            </div>
+        </div>
+
+        <!-- Info Panel -->
+        <div id="info-panel">
+            <div class="info-item">
+                <span>粒子数量</span>
+                <span class="value" id="info-particle-count">0</span>
+            </div>
+            <div class="info-item">
+                <span>当前能量</span>
+                <span class="value" id="info-current-energy">0.00</span>
+            </div>
+            <div class="info-item">
+                <span>平均能量</span>
+                <span class="value" id="info-avg-energy">0.00</span>
+            </div>
+            <div class="info-item">
+                <span>模拟状态</span>
+                <span class="value" id="info-sim-state">就绪</span>
+            </div>
+            <div class="info-item">
+                <span>证明步骤</span>
+                <span class="value" id="info-proof-steps">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay">
+        <div class="modal-content">
+            <h2 id="modal-title">使用说明</h2>
+            <div id="modal-body">
+                <p>ProofPhysics Simulator 将数学证明过程可视化为物理模拟：</p>
+                <ul>
+                    <li><strong>粒子</strong> = 证明中的各个步骤</li>
+                    <li><strong>势能面</strong> = 证明难度分布（高能垒 = 难以理解的步骤）</li>
+                    <li><strong>粒子运动</strong> = 推理过程的展开</li>
+                    <li><strong>局部极小值</strong> = 容易卡住的证明点</li>
+                </ul>
+                <p><strong>快捷操作：</strong></p>
+                <ul>
+                    <li>拖拽节点：重新排列证明步骤</li>
+                    <li>鼠标滚轮：缩放视图</li>
+                    <li>拖拽背景：平移画布</li>
+                    <li>点击空白处：插入新粒子</li>
+                    <li>点击节点：查看/编辑详情</li>
+                </ul>
+            </div>
+            <button id="btn-close-modal" class="btn" style="margin-top: 15px;">关闭</button>
+        </div>
+    </div>
+
+    <!-- Instructions Modal (Static) -->
+    <div id="instructions-overlay" class="modal-content" style="position: absolute; top: 20px; right: 20px; max-width: 300px; display: block;">
+        <h3 style="margin-bottom: 10px; color: var(--accent-color);">操作指南</h3>
+        <ul style="font-size: 12px; color: #a0a0b0;">
+            <li>拖拽节点重新排列</li>
+            <li>滚轮缩放视图</li>
+            <li>拖拽背景平移</li>
+            <li>点击节点查看详情</li>
+        </ul>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/physics.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/profiler.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

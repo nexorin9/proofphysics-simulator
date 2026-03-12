@@ -1,0 +1,96 @@
+// Proof data for basic proof: √2 is irrational
+{
+  "title": "√2 是无理数",
+  "description": "经典的反证法证明，证明根号2是无理数",
+  "nodes": [
+    {
+      "id": "assumption",
+      "text": "假设 √2 是有理数",
+      "position": { "x": 0, "y": 0 },
+      "energy": 20,
+      "dependencies": []
+    },
+    {
+      "id": "fraction",
+      "text": "√2 = a/b（a,b 互质）",
+      "position": { "x": -100, "y": 100 },
+      "energy": 40,
+      "dependencies": ["assumption"]
+    },
+    {
+      "id": "square",
+      "text": "2 = a²/b²",
+      "position": { "x": -200, "y": 200 },
+      "energy": 30,
+      "dependencies": ["fraction"]
+    },
+    {
+      "id": "a_squared",
+      "text": "a² = 2b²",
+      "position": { "x": -300, "y": 300 },
+      "energy": 50,
+      "dependencies": ["square"]
+    },
+    {
+      "id": "a_even",
+      "text": "a 是偶数",
+      "position": { "x": -400, "y": 400 },
+      "energy": 60,
+      "dependencies": ["a_squared"]
+    },
+    {
+      "id": "a_2k",
+      "text": "设 a = 2k",
+      "position": { "x": -500, "y": 500 },
+      "energy": 70,
+      "dependencies": ["a_even"]
+    },
+    {
+      "id": "substitute",
+      "text": "代入得 4k² = 2b²",
+      "position": { "x": -600, "y": 600 },
+      "energy": 50,
+      "dependencies": ["a_2k"]
+    },
+    {
+      "id": "b_squared",
+      "text": "b² = 2k²",
+      "position": { "x": -700, "y": 700 },
+      "energy": 60,
+      "dependencies": ["substitute"]
+    },
+    {
+      "id": "b_even",
+      "text": "b 也是偶数",
+      "position": { "x": -800, "y": 800 },
+      "energy": 70,
+      "dependencies": ["b_squared"]
+    },
+    {
+      "id": "contradiction",
+      "text": "与 a,b 互质矛盾",
+      "position": { "x": -900, "y": 900 },
+      "energy": 80,
+      "dependencies": ["b_even"]
+    },
+    {
+      "id": "conclusion",
+      "text": "因此 √2 是无理数",
+      "position": { "x": -1000, "y": 1000 },
+      "energy": 40,
+      "dependencies": ["contradiction"]
+    }
+  ],
+  "edges": [
+    { "from": "assumption", "to": "fraction", "type": "conclusion" },
+    { "from": "fraction", "to": "square", "type": "conclusion" },
+    { "from": "square", "to": "a_squared", "type": "conclusion" },
+    { "from": "a_squared", "to": "a_even", "type": "conclusion" },
+    { "from": "a_even", "to": "a_2k", "type": "premise" },
+    { "from": "a_2k", "to": "substitute", "type": "conclusion" },
+    { "from": "substitute", "to": "b_squared", "type": "conclusion" },
+    { "from": "b_squared", "to": "b_even", "type": "conclusion" },
+    { "from": "b_even", "to": "contradiction", "type": "conclusion" },
+    { "from": "contradiction", "to": "conclusion", "type": "conclusion" }
+  ]
+}

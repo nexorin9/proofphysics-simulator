@@ -1,0 +1,55 @@
+{
+  "title": "算法证明示例 - 冒泡排序",
+  "description": "证明冒泡排序算法的正确性",
+  "nodes": [
+    {
+      "id": "observes",
+      "text": "观察: 每轮将最大元素"冒泡"到末尾",
+      "position": { "x": 0, "y": 0 },
+      "energy": 40,
+      "dependencies": []
+    },
+    {
+      "id": "loop_invariant",
+      "text": "循环不变式: 第i轮后,后i个元素已排序",
+      "position": { "x": 200, "y": 150 },
+      "energy": 60,
+      "dependencies": ["observes"]
+    },
+    {
+      "id": "initialization",
+      "text": "初始化: i=0 时不变式平凡成立",
+      "position": { "x": 400, "y": 300 },
+      "energy": 50,
+      "dependencies": ["loop_invariant"]
+    },
+    {
+      "id": "maintenance",
+      "text": "维护: 每轮比较相邻元素并交换",
+      "position": { "x": 600, "y": 450 },
+      "energy": 70,
+      "dependencies": ["initialization"]
+    },
+    {
+      "id": "termination",
+      "text": "终止: i=n 时整个数组已排序",
+      "position": { "x": 800, "y": 600 },
+      "energy": 50,
+      "dependencies": ["maintenance"]
+    },
+    {
+      "id": "conclusion",
+      "text": "Q.E.D. - 算法正确",
+      "position": { "x": 1000, "y": 750 },
+      "energy": 30,
+      "dependencies": ["termination"]
+    }
+  ],
+  "edges": [
+    { "from": "observes", "to": "loop_invariant", "type": "conclusion" },
+    { "from": "loop_invariant", "to": "initialization", "type": "premise" },
+    { "from": "initialization", "to": "maintenance", "type": "conclusion" },
+    { "from": "maintenance", "to": "termination", "type": "conclusion" },
+    { "from": "termination", "to": "conclusion", "type": "conclusion" }
+  ]
+}
